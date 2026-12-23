@@ -45,7 +45,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const signOut = useCallback(async () => {
-    const { error } = await supabase.auth.signOut()
+    // Accounts are shared with Pokero and Poeptem: only end this session, not theirs.
+    const { error } = await supabase.auth.signOut({ scope: 'local' })
     return { error }
   }, [])
 
